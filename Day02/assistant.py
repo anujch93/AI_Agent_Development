@@ -53,5 +53,7 @@ while True:
     # temp logs for debugging, remove later
     print("\nConversation history:")
     for msg in msgs:
-        print(f"{msg['role'].title()}: {msg['content']}")
+        print(f"{msg['role'].title()}: {msg['content']}") 
+        # f stands for formatted string literals
+        # title will convert the first letter of the role to uppercase
     print("================================")
