@@ -1,0 +1,8 @@
+Artificial intelligence (AI) is the ability of computer systems to perform tasks that usually require human intelligence, such as learning from data, recognizing patterns, solving problems, understanding language, and making decisions. The field dates back to 1956 and spans everything from traditional data-analyzing algorithms to modern generative models and autonomous AI agents.
+
+How It Works & Core Concepts
+
+• Machine learning (ML): Systems learn patterns from large datasets instead of relying strictly on step-by-step manual rules.
+• Deep learning & neural networks: Multi-layered networks—including modern transformer architectures—power complex tasks like image recognition, speech processing, and text generation.
+• Generative AI & LLMs: Large language models and generative systems create new text, code, images, or audio based on learned patterns.
+• AI agents & RAG: Retrieval-augmented generation (RAG) pulls in external information to ground responses, while AI agents use tools to take multi-step actions.

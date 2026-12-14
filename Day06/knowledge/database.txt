@@ -1,0 +1,8 @@
+A database is an organized collection of data stored electronically so it can be easily accessed, managed, and updated. Software called a database management system (DBMS) sits between users or applications and the stored data to handle tasks like searching, permissions, backups, and multi-user access.
+
+Common Types of Databases
+
+• Relational (SQL): Organizes data into tables of rows and columns with strict relationships (e.g., PostgreSQL, MySQL).
+• NoSQL: Handles unstructured or fast-changing data using models like documents, key-value pairs, wide columns, or graphs (e.g., MongoDB, Redis).
+• Vector: Stores numerical embeddings to power similarity and AI/semantic search.
+• Data Warehouse & Cloud: Built for large-scale analytics, reporting, and distributed cloud workloads (e.g., BigQuery, Snowflake, Amazon Aurora).

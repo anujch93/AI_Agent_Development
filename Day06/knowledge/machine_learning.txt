@@ -1,0 +1,8 @@
+Machine learning (ML) is a branch of artificial intelligence (AI) where systems learn patterns from data to make predictions, decisions, or outputs without being explicitly programmed with step-by-step rules. Instead of a human writing every rule, the system spots patterns in examples and applies what it learned to new data.
+
+Main Types of Machine Learning
+
+• Supervised learning: Trains on labeled data (inputs paired with known answers) for tasks like regression (predicting a number, like house prices) and classification (predicting a category, like spam vs. not spam).
+• Unsupervised learning: Finds hidden patterns or groupings in unlabeled data, such as customer clustering, anomaly detection, or dimensionality reduction.
+• Reinforcement learning: Learns by trial and error through rewards or penalties from interacting with an environment, often used in robotics, games, and control systems.
+• Semi-supervised learning: Combines a small amount of labeled data with a larger pool of unlabeled data when labeling everything is expensive or slow
