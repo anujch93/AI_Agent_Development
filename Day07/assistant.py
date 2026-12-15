@@ -45,15 +45,15 @@ while True:
     {result}
 
     Answer the user naturally. 
-    Don't add anything else from your side in answer. 
-    if tool is none then answer it from LLM model.
+    Don't add anything else from your side in the answer. 
+    if tool is none then, answer it from LLM model.
     """
 
     response = client.chat.completions.create(
         model=os.getenv("MODEL"),
         messages=[
             {
-                "user": "role",
+                "role": "user",
                 "content": prompt
             }
         ]

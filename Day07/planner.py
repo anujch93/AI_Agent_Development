@@ -31,7 +31,8 @@ def choose_tool(user_request):
     none
 
     Return only the tool name.
-    User Request: {user_request}
+    User Request: 
+    {user_request}
     """
     response = client.chat.completions.create(
         model = os.getenv("MODEL"),
