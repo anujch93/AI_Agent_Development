@@ -1,0 +1,49 @@
+# Step1 - Create the Planner prompt.
+
+from openai import OpenAI
+from dotenv import load_dotenv
+import os
+
+load_dotenv()
+
+# This is required to communicate the Ollama LLM.
+client = OpenAI(
+    base_url = os.getenv("BASE_URL"),
+    api_key = os.getenv("API_KEY")
+)
+
+# Planner function which takes user question as a input and returns the tool name to use.
+def choose_tool(user_request):
+    planner_prompt = f"""
+    You are an AI planner.
+
+    Available tools:
+    1. get_current_time
+    Use when the user asks for the current date or time.
+
+    2. roll_dice
+    Use when the user asks to roll a dice.
+
+    3. generate_password
+    Use when the user wants a secure password.
+
+    if no tool is required, return:
+    none
+
+    Return only the tool name.
+    User Request: {user_request}
+    """
+    response = client.chat.completions.create(
+        model = os.getenv("MODEL"),
+        messages = [
+            {
+                "role": "system",
+                "content": "You are an AI planner."
+            },
+            {
+                "role": "user",
+                "content": planner_prompt
+            }
+        ]
+    )
+    return response.choices[0].message.content.strip()
