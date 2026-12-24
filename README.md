@@ -4,3 +4,6 @@
 # Day04 - AI Tools: Teach AI Assistant How to Use Tools and perform useful actions.
 # Day05 - Document AI: Teach AI Assistant to Read documents. It could summarize files, explain them, and answer questions about their contents.
 # Day06 - Build Your First RAG System. Your assistant could retrieve knowledge before answering questions.
+# Day07 - We introduced the planner.
+# Day08 - We moved our tools to MCP.
+# Day09 - Building an autonomus AI agent.
