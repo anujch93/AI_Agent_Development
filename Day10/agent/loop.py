@@ -22,9 +22,9 @@ def parse_decision(decision):
     # Handle the normal two-line format
     for line in decision.splitlines():
         line = line.strip()
-        if line.startwith("TASK:"):
+        if line.startswith("TASK:"):
             task = line[5:].strip()
-        elif line.startwith("TOOL:"):
+        elif line.startswith("TOOL:"):
             tool = line[5:].strip()
 
     # Handle the case where the LLM puts
@@ -76,8 +76,7 @@ async def run_agent_loop(
         # Check whether all tasks are done
         # -------
         if all_tasks_completed(state):
-            print("\n--- Step ")
-            print(f"{state["current_step"]+1} ---")
+            print("\n--- Step" f"{state["current_step"]+1} ---")
 
             print("Planner Decision:")
 
@@ -87,8 +86,7 @@ async def run_agent_loop(
             finish(state,answer)
             break
 
-        print("\n--- Step ")
-        print(f"{state["current_step"]+1} ---")
+        print("\n--- Step" f"{state["current_step"]+1} ---")
 
         # ------
         # Ask planner for next task
@@ -137,7 +135,7 @@ async def run_agent_loop(
         # ------
         # Mark task complete
         # ------
-        if not observation.lower().startwith("error"):
+        if not observation.lower().startswith("error"):
             complete_task(state,task)
             print("Completed")
         else: 

@@ -25,14 +25,21 @@ def build_tool_descriptions(tools):
 def planner(state, tools):
     tool_descriptions = build_tool_descriptions(tools)
     prompt = f"""
-    You are a AI Planner.
-    Your job is to select the next task and best tool to complete..
+    You are an AI Planner.
+    Your job is to select the next unfinished task and the best tool to complete it. 
 
     User Request:
     {state["user_request"]}
 
     Tasks:
     {state["tasks"]}
+
+    Pending Tasks:
+    {[
+        item["task"]
+        for item in state["tasks"]
+        if item["status"] == "pending"
+    ]}
 
     Completed Actions:
     {state["actions"]}
@@ -48,15 +55,22 @@ def planner(state, tools):
 
     Rules:
     1. Select only ONE pending task.
-    2. Select the best available tool for that task.
-    3. Do not select a completed task.
-    4. User previous observations and results.
-    5. if an action failed, reconsider the plan.
-    6. if all tasks are completed, return FINISH.
-    7. Return exactly:
-    TASK: <task>
-    TOOL: <tool>
-    8. Do not explain anything.
+    2. The TASK must be copied EXACTLY from the pending task list.
+    3. Do not change the task wording.
+    4. Do not select a completed task.
+    5. Select the best available tool for that task.
+    6. Use previous observations and results.
+    7. If an action failed, reconsider the task.
+    8. If there are no pending tasks, return ONLY the word:
+
+    FINISH
+    9. If tasks are still pending, return exactly two lines in this format:
+
+    TASK: <exact pending task>
+    TOOL: <tool_name>
+
+    10. Do not explain anything.
+
     Next Decision:
     """
 

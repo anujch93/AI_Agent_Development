@@ -39,7 +39,7 @@ def decompose_task(user_request):
             }
         ]
     )
-    
+
     result = response.choices[0].message.content.strip()
 
     tasks = [] # Empty list to store the tasks.

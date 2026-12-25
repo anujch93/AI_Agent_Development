@@ -46,4 +46,4 @@ def format_answer(state):
             }
         ]
     )
-    return response.choices[0].message.client.strip()
+    return response.choices[0].message.content.strip()
