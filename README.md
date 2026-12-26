@@ -7,3 +7,5 @@
 # Day07 - We introduced the planner.
 # Day08 - We moved our tools to MCP.
 # Day09 - Building an autonomus AI agent.
+# Day10 - Advanced agent planning, Adding task decomposer to break the user's goal.
+# Day11 - Memory engineering, Building AI agent with memory.

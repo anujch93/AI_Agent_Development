@@ -9,6 +9,8 @@ client = OpenAI(
     api_key=os.getenv("API_KEY")
 )
 
+# Not every conversation should become a permanent memory.
+# A memory extractor can identify information that may be userful in future conversations.
 def extract_memory(
         user_message,
         assistant_message

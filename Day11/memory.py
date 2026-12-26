@@ -138,7 +138,7 @@ def save_semantic_memory(fact):
         (
             fact,
             "",
-            json.dump(embedding)
+            json.dumps(embedding)
         )
     )
     connection.commit()
