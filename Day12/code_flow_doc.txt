@@ -1,6 +1,47 @@
 Execution of flow step by step/ architecture
+--------------------------------------------
 
-1. Build knowledge base. 
+1. Build knowledge base: 
 -> Take the python.txt file.
 -> create chunks of it.
 -> Store chunking information into chromaDB.
+
+2. User asks query:
+-> RAG, retrieved the source candidates. - Top 5 relevant chunks retrieved.
+-> Retrieved source ranking. - Top 3 results reranked.
+
+3. Rag gives result.
+
+
+--------------------------
+--------------------------
+
+Advanced RAG Demonstration:
+---------------------------
+
+User Query (main.py)
+        |
+Query Embeddings (embeddings.py)
+        |
+ChromaDB (chroma_store.py)
+        |
+Semantic candidates (advanced_rag.py + chroma_store.db)
+        |
+    ----------------------------
+    |                           |
+Semantic Score             Keyword Score
+(advanced_rag.py)           (retriever.py)
+    |                           |
+    -----------------------------
+                |
+         Hybrid Ranking (advanced_rag.py)
+                |
+        candidates (advanced_rag.py)
+                |
+        Re-ranker (reranker.py)
+                |
+        Top Context reranker.py (returned to advanced_rag.py)
+                |
+        Ollama (genrator.py)
+                |
+        Final answer (generator.py) ->  (main.py)    
