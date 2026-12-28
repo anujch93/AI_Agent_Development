@@ -34,7 +34,7 @@ Semantic Score             Keyword Score
     |                           |
     -----------------------------
                 |
-         Hybrid Ranking (advanced_rag.py)
+        Hybrid Ranking (advanced_rag.py)
                 |
         candidates (advanced_rag.py)
                 |
@@ -42,6 +42,6 @@ Semantic Score             Keyword Score
                 |
         Top Context reranker.py (returned to advanced_rag.py)
                 |
-        Ollama (genrator.py)
+        Ollama (generator.py)
                 |
         Final answer (generator.py) ->  (main.py)    

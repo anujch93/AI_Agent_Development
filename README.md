@@ -10,3 +10,4 @@
 # Day10 - Advanced agent planning, Adding task decomposer to break the user's goal.
 # Day11 - Memory engineering, Building AI agent with memory.
 # Day12 - Advanced RAG, making the retiever smater in order to fetch efficient data for query asked by user. Using chunking, Keyword_score, semantic_score, reranking, chromaDB, evaluation.
+# Day13 - Introcuing multiple MCP servers.
