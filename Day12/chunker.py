@@ -26,7 +26,7 @@ def create_chunks(
         """
         each chunk will have 3 informations.
         1. text
-        2. source
+        2. source 
         3. chunk_id
         """
         chunks.append({

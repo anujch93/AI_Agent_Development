@@ -1,0 +1,6 @@
+Execution of flow step by step/ architecture
+
+1. Build knowledge base. 
+-> Take the python.txt file.
+-> create chunks of it.
+-> Store chunking information into chromaDB.
