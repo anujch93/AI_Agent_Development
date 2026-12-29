@@ -13,7 +13,8 @@ from loop import run_agent_loop
 
 servers = [
     "time_mcp_server/server.py",
-    "weather_mcp_server/server.py"
+    #"weather_mcp_server/server.py"
+    "http://127.0.0.1:8000/mcp"
 ]
 
 # Load environment

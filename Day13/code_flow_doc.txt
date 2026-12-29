@@ -35,3 +35,26 @@ Registry/Client: Responsible is responsible for finding the correct server and e
             One Agent
                 |
         Multiple Capabilities
+
+=====>
+
+Just MCP has an API for discovering tools, it has APIs for discovering resources.
+
+1. For tools:
+await client.list_tools()
+
+2. For Resources:
+await client.list_resources()
+
+3. And to read a particular resource:
+await client.read_resource(
+        "weather://cities"
+)
+
+===>
+Run below command for starting the server before executing the runner.py
+
+Run in another terminal
+$ python weather-mcp-server/server.py
+
+$ python runner.py

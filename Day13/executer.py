@@ -14,7 +14,7 @@ async def execute_action(
         arguments
     )
 
-    if hasattr(result, "context"):
+    if hasattr(result, "content"):
         if result.content:
             return result.content[0].text
     return str(result)

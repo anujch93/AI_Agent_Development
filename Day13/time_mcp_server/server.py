@@ -9,7 +9,7 @@ def current_time():
     return datetime.now().strftime("%d-%m-%Y %H:%M:%S")
 
 import random
-@mcp.tool
+@mcp.tool()
 def rool_dice():
     """Roll a sixx-sided dice."""
     return random.randint(1,6)
