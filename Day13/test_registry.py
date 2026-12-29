@@ -8,11 +8,11 @@ from mcp_manager import (
 
 async def main():
     servers = [
-        "time-mcp-server/server.py",
-        "weather-mcp-server/server.py"
+        "time_mcp_server/server.py",
+        "weather_mcp_server/server.py"
     ]
 
-    clinets, tool_registry = (
+    clients, tool_registry = (
         await create_tool_registry(servers)
     )
 

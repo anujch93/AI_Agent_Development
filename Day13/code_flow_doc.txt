@@ -1,0 +1,37 @@
+Execution of flow step by step/ architecture
+--------------------------------------------
+
+Planner Does not execute Tools:
+-------------------------------
+
+Planner (it decides what action to take next)
+  |
+Tool + Arguments (it tells which tools to run and what arguments passed to tool)
+  |
+MCP Registry (It does the mapping of tools with server)
+  |
+MCP Tool (It executes the tool)
+
+Planner: Responsible for decision making. What action to take ?
+-------
+Registry/Client: Responsible is responsible for finding the correct server and executing the tool.
+---------------
+
+------------------------------------------------------------------------
+### New architecture after introducing the Multiple server and arguments.
+------------------------------------------------------------------------
+
+              Agent 
+                |
+          MCP Registry
+                |
+        Multiple MCP Servers
+                |
+   ------------------------------
+   |            |               |
+  Time       Weather          File
+  Server     Server           Server
+                |
+            One Agent
+                |
+        Multiple Capabilities

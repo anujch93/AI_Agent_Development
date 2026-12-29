@@ -10,7 +10,7 @@ def current_time():
 
 import random
 @mcp.tool
-def rool.dice():
+def rool_dice():
     """Roll a sixx-sided dice."""
     return random.randint(1,6)
 
