@@ -19,11 +19,19 @@ This function helps choosing the next agent to run.
 def choose_worker(state):
     prompt = f"""
     You are the Agent Manager.
-    Your job is to decide which worker should act NEXT.
+    Your job is to decide which worker should execute NEXT based on current state.
+
+    Do not perform the task yourself.
+    Do not explain your reasoning.
+    Do not generate code.
+    Do not gererate research.
+    Do not review anything.
 
     Original Task:
     {state["task"]}
 
+    Current State:
+    ==============
     Research: 
     {state["research"]}
 
@@ -33,25 +41,42 @@ def choose_worker(state):
     Review:
     {state["review"]}
 
-    History:
+    Execution History:
     {state["history"]}
 
+    -----------------
     Available workers:
+    -----------------
     research
     coding
     review
+    finish
 
-    Rules:
+    --------------
+    Decision Rules:
+    ---------------
+    Follow these rules exactly and in this order:
     1. Choose research if research is needed and has not been completed.
     2. Choose coding when research is available but code is not available.
     3. Choose review when code is available but review is not available.
     4. Choose finish when research, code, and review are complete.
 
+    -------------
+    Output format:
+    -------------
     Return ONLY one of these words.
     research
     coding
     review
     finish
+
+    Do not return:
+    - explanations
+    - sentences
+    - markdown
+    - backticks
+    - punctuation
+    - additional words
     """
     response = client.chat.completions.create(
         model=os.getenv("MODEL"),

@@ -4,5 +4,5 @@ def create_state(task):
         "research":"",
         "code":"",
         "review":"",
-        "history":[]
+        "history":[] # Execution History
     }
