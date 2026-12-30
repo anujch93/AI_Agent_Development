@@ -1,3 +1,4 @@
+import json
 from openai import OpenAI
 from dotenv import load_dotenv
 import os
@@ -18,7 +19,7 @@ This func take 2 args.
 def review(task, code):
     prompt = f"""
     You are a code Reviewer agent.
-    Review the following solution.
+    Review the following python solution.
     Task:
     {task}
     Solution:
@@ -30,7 +31,24 @@ def review(task, code):
     3. Logic
     4. Missing issues
     5. Possible improvements
-    Return a concise review.
+    
+    Return only valid JSON
+
+    Use exactly this format:
+    -----------------------
+    {{
+        "status": "approved",
+        "feedback": "The solution is correct."
+    }}
+    
+    OR:
+
+    {{
+        "status": "needs_revision",
+        "feedback": "Explain what needs to be changed."
+    }}
+    Use "approved" only when solution is acceptable.
+    Use "needs_revision" when the solution requires a correction.
     """
     response = client.chat.completions.create(
         model=os.getenv("MODEL"),
@@ -41,4 +59,5 @@ def review(task, code):
             }
         ]
     )
-    return response.choices[0].message.content
+    result = (response.choices[0].message.content.strip())
+    return json.loads(result)

@@ -57,19 +57,20 @@ def choose_worker(state):
     ---------------
     Follow these rules exactly and in this order:
     1. Choose research if research is needed and has not been completed.
-    2. Choose coding when research is available but code is not available.
-    3. Choose review when code is available but review is not available.
-    4. Choose finish when research, code, and review are complete.
-
-    -------------
+    2. Choose coding when research is available and code is not available.
+    3. If review.status is "needs_revision", choose coding so the code can be revised.
+    4. If code exists and there is no review, choose review.
+    5. If the previous review requested revision and new code has been generated, choose review again.
+    6. If the latest review status is "approved", choose finish.
+    
+    Return ONLY one word:
     Output format:
     -------------
-    Return ONLY one of these words.
     research
     coding
     review
     finish
-
+    
     Do not return:
     - explanations
     - sentences
@@ -87,13 +88,13 @@ def choose_worker(state):
             }
         ]
     )
-    return response.choices[0].message.content.strip().lower()
+    return (response.choices[0].message.content.strip().lower())
 
 """
 This function will take task as argument and checks which to choose for task.
 Output will have state of all the agents.
 """
-def manager_loop(task):
+def run_manager(task):
     state = create_state(task)
     while True:
         worker = choose_worker(state)
@@ -109,9 +110,16 @@ def manager_loop(task):
                 "research"
             )
         elif worker == "coding":
+            feedback = ""
+            if state["review"]:
+                feedback = state["review"].get(
+                    "feedback"
+                )
+
             state["code"] = write_code(
                 state["task"],
-                state["research"]
+                state["research"],
+                feedback
             )
             state["history"].append(
                 "coding"
@@ -131,20 +139,3 @@ def manager_loop(task):
                 f"Unknown worker:{worker}"
             )
     return state
-
-
-def run_manager(task):
-    print("\nManager -> Research Agent")
-    research_result = research(task)
-
-    print("\nManager -> Coding Agent")
-    code_result = write_code(task,research_result)
-
-    print("\nManager -> Reviewer Agent")
-    review_result = review(task,code_result)
-
-    return {
-        "research": research_result,
-        "code": code_result,
-        "review": review_result
-    }
