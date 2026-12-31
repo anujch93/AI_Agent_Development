@@ -13,6 +13,8 @@ client = OpenAI(
     api_key=os.getenv("API_KEY")
 )
 
+MAX_REVISION = 3
+
 """
 This function helps choosing the next agent to run.
 """
@@ -41,6 +43,12 @@ def choose_worker(state):
     Review:
     {state["review"]}
 
+    Revision Count:
+    {state["revision_count"]}
+
+    Maximum Revisions:
+    {MAX_REVISION}
+
     Execution History:
     {state["history"]}
 
@@ -62,6 +70,7 @@ def choose_worker(state):
     4. If code exists and there is no review, choose review.
     5. If the previous review requested revision and new code has been generated, choose review again.
     6. If the latest review status is "approved", choose finish.
+    7. If the maximum revision count has been reached, choose finish.
     
     Return ONLY one word:
     Output format:
@@ -96,6 +105,7 @@ Output will have state of all the agents.
 """
 def run_manager(task):
     state = create_state(task)
+
     while True:
         worker = choose_worker(state)
         print(
@@ -110,17 +120,23 @@ def run_manager(task):
                 "research"
             )
         elif worker == "coding":
+            if (state["review"] and state["revision_count"] >= MAX_REVISION):
+                print("Maximum revision reached.")
+                break
+
             feedback = ""
             if state["review"]:
                 feedback = state["review"].get(
                     "feedback"
                 )
+            state["revision_count"] += 1
 
             state["code"] = write_code(
                 state["task"],
                 state["research"],
                 feedback
             )
+            state["review"] = ""
             state["history"].append(
                 "coding"
             )
